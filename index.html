@@ -3,10 +3,15 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="Gabriel Mercado — Virtual Assistant, CRM &amp; Admin Specialist, and Customer Support expert with 4+ years of BPO experience. Available for VA, CRM management, and support work.">
+<meta property="og:title" content="Gabriel Mercado — Virtual Assistant &amp; CRM Specialist">
+<meta property="og:description" content="Four years of BPO precision, now working for you.">
+<meta property="og:type" content="website">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='22' fill='%230A2E3F'/%3E%3Ccircle cx='50' cy='38' r='15' fill='none' stroke='%23F3A261' stroke-width='5'/%3E%3Cpath d='M28 78c0-14 10-24 22-24s22 10 22 24' fill='none' stroke='%237BC8D4' stroke-width='5' stroke-linecap='round'/%3E%3C/svg%3E">
 <title>Gabriel Mercado — Virtual Assistant &amp; CRM Specialist</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Lora:ital,wght@0,400;0,500;1,400;1,500&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500..800&family=Newsreader:ital,opsz,wght@0,6..72,400..600;1,6..72,400..500&family=Instrument+Sans:wght@400;500;600&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
 <style>
 /* ============ DESIGN TOKENS ============ */
@@ -19,10 +24,10 @@
   --warm-gray:#E8E4DE;
   --charcoal:#1E2A34;
   --gradient-hero: linear-gradient(135deg, #0A2E3F 0%, #1A4B5F 50%, #F3A261 100%);
-  --font-head:'Space Grotesk', sans-serif;
-  --font-body:'Lora', serif;
-  --font-label:'Inter', sans-serif;
-  --font-mono:'JetBrains Mono', monospace;
+  --font-head:'Bricolage Grotesque', sans-serif;
+  --font-body:'Newsreader', serif;
+  --font-label:'Instrument Sans', sans-serif;
+  --font-mono:'Space Mono', monospace;
 }
 
 *{margin:0;padding:0;box-sizing:border-box;}
@@ -34,7 +39,7 @@ body{
   line-height:1.7;
   overflow-x:hidden;
 }
-h1,h2,h3,h4{font-family:var(--font-head);line-height:1.15;color:var(--deep-teal);}
+h1,h2,h3,h4{font-family:var(--font-head);line-height:1.15;color:var(--deep-teal);letter-spacing:-0.015em;}
 a{text-decoration:none;color:inherit;}
 img{max-width:100%;display:block;}
 .container{max-width:1280px;margin:0 auto;padding:0 32px;}
@@ -79,6 +84,8 @@ nav .nav-inner{display:flex;align-items:center;justify-content:space-between;}
 }
 .nav-links a:hover::after{width:100%;left:0;}
 .nav-links a:hover{opacity:1;}
+.nav-links a.active{opacity:1;}
+.nav-links a.active::after{width:100%;left:0;background:var(--gold);}
 .nav-cta{
   font-family:var(--font-label);font-weight:600;font-size:0.85rem;
   background:var(--gold);color:var(--deep-teal);padding:10px 22px;border-radius:100px;
@@ -329,27 +336,51 @@ section{padding:120px 0;position:relative;}
 }
 @keyframes pulseBadge{0%,100%{box-shadow:0 0 0 0 rgba(243,162,97,0.5);}50%{box-shadow:0 0 0 10px rgba(243,162,97,0);}}
 
-/* ============ TESTIMONIALS ============ */
-.testimonials{background:var(--off-white);text-align:center;}
-.carousel{position:relative;max-width:760px;margin:0 auto;}
-.carousel-track{overflow:hidden;border-radius:20px;}
-.carousel-slides{display:flex;transition:transform 0.5s ease;}
-.slide{
-  min-width:100%;padding:56px 48px;display:flex;flex-direction:column;align-items:center;gap:20px;
+/* ============ PROCESS + SIGNATURE TICKET WIDGET ============ */
+.process{background:var(--off-white);}
+.process-grid{display:grid;grid-template-columns:0.95fr 1.05fr;gap:70px;align-items:center;}
+.process-steps{list-style:none;counter-reset:step;}
+.process-step{
+  display:grid;grid-template-columns:52px 1fr;gap:20px;padding:22px 0;border-bottom:1px solid var(--warm-gray);
 }
-.slide .avatar-block{width:64px;height:64px;border-radius:50%;background:var(--gradient-hero);}
-.slide p{font-style:italic;font-size:1.15rem;color:var(--charcoal);max-width:520px;}
-.slide .name{font-family:var(--font-label);font-weight:600;color:var(--teal);font-size:0.9rem;}
-.slide.s1{background:linear-gradient(135deg,#F3A26122,#7BC8D422);}
-.slide.s2{background:linear-gradient(135deg,#1A4B5F1a,#F3A26122);}
-.slide.s3{background:linear-gradient(135deg,#7BC8D422,#0A2E3F1a);}
-.carousel-controls{display:flex;justify-content:center;gap:16px;margin-top:30px;}
-.carousel-controls button{
-  width:44px;height:44px;border-radius:50%;border:1.5px solid var(--gold);background:transparent;color:var(--gold);
-  font-size:1rem;cursor:pointer;transition:background 0.25s ease, color 0.25s ease;
+.process-step:last-child{border-bottom:none;}
+.process-num{
+  font-family:var(--font-head);font-weight:700;font-size:1.4rem;color:var(--gold);
+  display:flex;align-items:flex-start;padding-top:2px;
 }
-.carousel-controls button:hover{background:var(--gold);color:var(--deep-teal);}
-.carousel-note{margin-top:20px;font-family:var(--font-label);font-size:0.8rem;color:#8a97a0;}
+.process-step h4{font-size:1.1rem;color:var(--deep-teal);margin-bottom:6px;}
+.process-step p{font-size:0.94rem;color:#54626b;}
+
+.ticket-card{
+  background:var(--off-white);border:1px solid var(--warm-gray);border-radius:18px;
+  box-shadow:0 14px 40px rgba(10,46,63,0.09);overflow:hidden;max-width:440px;margin:0 auto;
+}
+.ticket-head{
+  background:var(--deep-teal);padding:18px 24px;display:flex;justify-content:space-between;align-items:center;
+}
+.ticket-id{font-family:var(--font-mono);color:var(--aqua);font-size:0.82rem;}
+.ticket-status{
+  font-family:var(--font-label);font-weight:600;font-size:0.75rem;padding:6px 14px;border-radius:100px;
+  transition:background 0.4s ease, color 0.4s ease;
+}
+.ticket-body{padding:26px 24px 10px;}
+.ticket-subject{font-family:var(--font-head);font-size:1.05rem;color:var(--deep-teal);margin-bottom:4px;}
+.ticket-meta{font-family:var(--font-label);font-size:0.8rem;color:#8a97a0;margin-bottom:20px;}
+.ticket-progress-track{height:6px;background:var(--warm-gray);border-radius:100px;overflow:hidden;margin-bottom:10px;}
+.ticket-progress-fill{height:100%;width:6%;background:linear-gradient(90deg,var(--aqua),var(--gold));border-radius:100px;transition:width 1.1s ease;}
+.ticket-progress-label{font-family:var(--font-mono);font-size:0.72rem;color:#8a97a0;display:flex;justify-content:space-between;margin-bottom:22px;}
+.ticket-footer{
+  border-top:1px solid var(--warm-gray);padding:18px 24px;display:flex;align-items:center;justify-content:space-between;
+}
+.ticket-agent{display:flex;align-items:center;gap:10px;}
+.ticket-agent .dot{width:8px;height:8px;border-radius:50%;background:var(--gold);}
+.ticket-agent span{font-family:var(--font-label);font-size:0.82rem;color:var(--charcoal);}
+.ticket-stars{display:flex;gap:3px;opacity:0;transition:opacity 0.5s ease;}
+.ticket-stars.show{opacity:1;}
+.ticket-stars i{color:var(--gold);font-size:0.85rem;}
+.ticket-caption{text-align:center;font-family:var(--font-label);font-size:0.78rem;color:#8a97a0;margin-top:18px;}
+
+@media(max-width:900px){.process-grid{grid-template-columns:1fr;gap:48px;}.ticket-card{order:-1;}}
 
 /* ============ CONTACT ============ */
 .contact{background:var(--deep-teal);color:var(--off-white);position:relative;overflow:hidden;}
@@ -421,7 +452,17 @@ body[data-theme="dark"] h4{color:#F4F1EA;}
 
 body[data-theme="dark"] .about,
 body[data-theme="dark"] .experience,
-body[data-theme="dark"] .testimonials{background:#11161B;}
+body[data-theme="dark"] .process{background:#11161B;}
+
+body[data-theme="dark"] .process-step{border-color:#293138;}
+body[data-theme="dark"] .process-step h4{color:#F4F1EA;}
+body[data-theme="dark"] .process-step p{color:#9FB0B8;}
+body[data-theme="dark"] .ticket-card{background:#171D23;border-color:#293138;box-shadow:none;}
+body[data-theme="dark"] .ticket-subject{color:#F4F1EA;}
+body[data-theme="dark"] .ticket-meta{color:#8A97A0;}
+body[data-theme="dark"] .ticket-progress-track{background:#293138;}
+body[data-theme="dark"] .ticket-footer{border-color:#293138;}
+body[data-theme="dark"] .ticket-agent span{color:#D7D3CB;}
 
 body[data-theme="dark"] .stack{background:#171D23;}
 
@@ -446,12 +487,6 @@ body[data-theme="dark"] .tool-chip{background:#171D23;color:#F4F1EA;border-color
 body[data-theme="dark"] .tool-chip i{color:var(--aqua);}
 body[data-theme="dark"] .learning-badge{color:var(--deep-teal);}
 
-body[data-theme="dark"] .slide p{color:#D7D3CB;}
-body[data-theme="dark"] .carousel-note{color:#7C8891;}
-body[data-theme="dark"] .slide.s1{background:linear-gradient(135deg,#F3A26118,#7BC8D418);}
-body[data-theme="dark"] .slide.s2{background:linear-gradient(135deg,#1A4B5F30,#F3A26118);}
-body[data-theme="dark"] .slide.s3{background:linear-gradient(135deg,#7BC8D418,#0A2E3F30);}
-
 body[data-theme="dark"] .section-head .rule{background:var(--gold);}
 
 body[data-theme="dark"] nav:not(.scrolled){background:transparent;}
@@ -468,6 +503,7 @@ body[data-theme="dark"] nav.scrolled{background:rgba(6,12,16,0.92);}
     <ul class="nav-links" id="navLinks">
       <li><a href="#about">About</a></li>
       <li><a href="#services">Services</a></li>
+      <li><a href="#process">Process</a></li>
       <li><a href="#experience">Experience</a></li>
       <li><a href="#stack">Tools</a></li>
       <li><a href="#contact">Contact</a></li>
@@ -712,27 +748,55 @@ body[data-theme="dark"] nav.scrolled{background:rgba(6,12,16,0.92);}
   </div>
 </section>
 
-<!-- ============ TESTIMONIALS ============ -->
-<section class="testimonials">
+<!-- ============ PROCESS + SIGNATURE WIDGET ============ -->
+<section class="process" id="process">
   <div class="container">
-    <div class="section-head reveal" style="margin:0 auto 56px;text-align:center;">
-      <div class="eyebrow">Social Proof</div>
-      <h2>What clients will say.</h2>
-      <div class="rule" style="margin:18px auto 0;"></div>
+    <div class="section-head reveal">
+      <div class="eyebrow">How It Actually Works</div>
+      <h2>From "I have a problem" to resolved.</h2>
+      <div class="rule"></div>
     </div>
-    <div class="carousel reveal">
-      <div class="carousel-track">
-        <div class="carousel-slides" id="carouselSlides">
-          <div class="slide s1"><div class="avatar-block"></div><p>"Reserved for client feedback — Gabriel is currently building his virtual assistant portfolio and welcomes new working relationships."</p><div class="name">— Space held for a future client</div></div>
-          <div class="slide s2"><div class="avatar-block"></div><p>"This space will hold real feedback once Gabriel completes his first virtual engagements."</p><div class="name">— Space held for a future client</div></div>
-          <div class="slide s3"><div class="avatar-block"></div><p>"Testimonials build trust — check back soon, or be the first to leave one."</p><div class="name">— Space held for a future client</div></div>
+    <div class="process-grid">
+      <ol class="process-steps reveal">
+        <li class="process-step">
+          <div class="process-num">01</div>
+          <div><h4>Intake</h4><p>Every request lands in one place — email, chat, or CRM — logged with the right priority before anything else happens.</p></div>
+        </li>
+        <li class="process-step">
+          <div class="process-num">02</div>
+          <div><h4>Triage &amp; organize</h4><p>Details get sorted against your SOPs: what needs a quick answer, what needs escalation, what needs a human follow-up call.</p></div>
+        </li>
+        <li class="process-step">
+          <div class="process-num">03</div>
+          <div><h4>Resolve &amp; execute</h4><p>The actual work — troubleshooting, order updates, CRM entry, coordination with other teams — gets done and documented.</p></div>
+        </li>
+        <li class="process-step">
+          <div class="process-num">04</div>
+          <div><h4>Report &amp; follow through</h4><p>You get a clear close-out. No open loops, no "let me check and get back to you" that never comes.</p></div>
+        </li>
+      </ol>
+
+      <div class="reveal">
+        <div class="ticket-card">
+          <div class="ticket-head">
+            <span class="ticket-id" id="ticketId">#GM-2049</span>
+            <span class="ticket-status" id="ticketStatus">New</span>
+          </div>
+          <div class="ticket-body">
+            <div class="ticket-subject">Appliance service — delivery rescheduling request</div>
+            <div class="ticket-meta" id="ticketMeta">Logged just now · Standard priority</div>
+            <div class="ticket-progress-track"><div class="ticket-progress-fill" id="ticketFill"></div></div>
+            <div class="ticket-progress-label"><span id="ticketStageLabel">Intake</span><span id="ticketPercent">6%</span></div>
+          </div>
+          <div class="ticket-footer">
+            <div class="ticket-agent"><div class="dot"></div><span>Handled by Gabriel M.</span></div>
+            <div class="ticket-stars" id="ticketStars">
+              <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i>
+            </div>
+          </div>
         </div>
+        <div class="ticket-caption">A live look at how a ticket moves — start to close-out.</div>
       </div>
-      <div class="carousel-controls">
-        <button id="prevSlide"><i class="fa-solid fa-arrow-left"></i></button>
-        <button id="nextSlide"><i class="fa-solid fa-arrow-right"></i></button>
-      </div>
-      <div class="carousel-note">Testimonials coming soon — placeholders shown above.</div>
     </div>
   </div>
 </section>
@@ -869,17 +933,67 @@ document.querySelectorAll('.service-card').forEach(card => {
   card.addEventListener('mouseleave', () => { card.style.transform = ''; });
 });
 
-// Testimonial carousel
-let slideIndex = 0;
-const slidesWrap = document.getElementById('carouselSlides');
-const totalSlides = document.querySelectorAll('.slide').length;
-function showSlide(i) {
-  slideIndex = (i + totalSlides) % totalSlides;
-  slidesWrap.style.transform = `translateX(-${slideIndex * 100}%)`;
+// Signature widget: live ticket lifecycle animation
+const ticketStatus = document.getElementById('ticketStatus');
+const ticketFill = document.getElementById('ticketFill');
+const ticketStageLabel = document.getElementById('ticketStageLabel');
+const ticketPercent = document.getElementById('ticketPercent');
+const ticketMeta = document.getElementById('ticketMeta');
+const ticketStars = document.getElementById('ticketStars');
+
+const ticketStages = [
+  { label: 'Intake', status: 'New', pct: 6, meta: 'Logged just now · Standard priority', bg: 'rgba(138,151,160,0.18)', color: '#54626b' },
+  { label: 'Triage & organize', status: 'In Progress', pct: 38, meta: 'Assigned · 3 min elapsed', bg: 'rgba(243,162,97,0.22)', color: '#b56a1c' },
+  { label: 'Resolve & execute', status: 'In Progress', pct: 72, meta: 'Delivery rescheduled with logistics · 9 min elapsed', bg: 'rgba(243,162,97,0.22)', color: '#b56a1c' },
+  { label: 'Report & follow-through', status: 'Resolved', pct: 100, meta: 'Closed out · Customer notified · 14 min elapsed', bg: 'rgba(26,75,95,0.18)', color: '#1A4B5F' }
+];
+let ticketIndex = 0;
+function runTicketStage(i){
+  const s = ticketStages[i];
+  ticketStatus.textContent = s.status;
+  ticketStatus.style.background = s.bg;
+  ticketStatus.style.color = s.color;
+  ticketFill.style.width = s.pct + '%';
+  ticketStageLabel.textContent = s.label;
+  ticketPercent.textContent = s.pct + '%';
+  ticketMeta.textContent = s.meta;
+  if (i === ticketStages.length - 1) {
+    ticketStars.classList.add('show');
+  } else {
+    ticketStars.classList.remove('show');
+  }
 }
-document.getElementById('prevSlide').addEventListener('click', () => showSlide(slideIndex - 1));
-document.getElementById('nextSlide').addEventListener('click', () => showSlide(slideIndex + 1));
-setInterval(() => showSlide(slideIndex + 1), 6000);
+function ticketLoop(){
+  runTicketStage(ticketIndex);
+  ticketIndex++;
+  if (ticketIndex >= ticketStages.length) {
+    setTimeout(() => { ticketIndex = 0; ticketLoop(); }, 2600);
+  } else {
+    setTimeout(ticketLoop, 2000);
+  }
+}
+const ticketCard = document.querySelector('.ticket-card');
+const ticketObserver = new IntersectionObserver((entries) => {
+  entries.forEach(entry => {
+    if (entry.isIntersecting) { ticketLoop(); ticketObserver.disconnect(); }
+  });
+}, { threshold: 0.4 });
+if (ticketCard) ticketObserver.observe(ticketCard);
+
+// Active nav link tracking
+const sections = document.querySelectorAll('section[id], header[id]');
+const navAnchors = document.querySelectorAll('.nav-links a');
+const navObserver = new IntersectionObserver((entries) => {
+  entries.forEach(entry => {
+    if (entry.isIntersecting) {
+      const id = entry.target.getAttribute('id');
+      navAnchors.forEach(a => {
+        a.classList.toggle('active', a.getAttribute('href') === '#' + id);
+      });
+    }
+  });
+}, { rootMargin: '-45% 0px -45% 0px' });
+sections.forEach(s => navObserver.observe(s));
 
 // Smooth scroll for nav links
 document.querySelectorAll('a[href^="#"]').forEach(anchor => {

@@ -86,6 +86,16 @@ nav .nav-inner{display:flex;align-items:center;justify-content:space-between;}
 }
 .mobile-toggle{display:none;color:var(--off-white);font-size:1.4rem;cursor:pointer;background:none;border:none;}
 
+.theme-toggle{
+  width:40px;height:40px;border-radius:50%;border:1.5px solid rgba(255,255,255,0.3);background:transparent;
+  color:var(--off-white);font-size:0.9rem;cursor:pointer;display:flex;align-items:center;justify-content:center;
+  transition:border-color 0.25s ease, background 0.25s ease, transform 0.3s ease;
+  margin-right:8px;
+}
+.theme-toggle:hover{border-color:var(--gold);background:rgba(243,162,97,0.12);}
+.theme-toggle i{transition:transform 0.4s ease;}
+.theme-toggle.spin i{transform:rotate(180deg);}
+
 @media(max-width:900px){
   .nav-links{position:fixed;top:0;right:-100%;width:70%;height:100vh;background:var(--deep-teal);
     flex-direction:column;padding:100px 40px;gap:28px;transition:right 0.4s ease;box-shadow:-8px 0 30px rgba(0,0,0,0.3);}
@@ -397,9 +407,58 @@ footer{background:var(--deep-teal);border-top:1px solid rgba(243,162,97,0.25);pa
 
 /* count up target visibility helper */
 .count-target{font-family:var(--font-head);}
+
+/* ============ DARK MODE ============
+   Hero, Services, Contact and Footer are already dark-on-teal by design,
+   so they stay as-is. Only the light ("paper") sections flip, with text
+   colors adjusted for contrast (WCAG AA on all body copy). */
+body[data-theme="dark"]{background:#11161B;color:#D7D3CB;}
+
+body[data-theme="dark"] h1,
+body[data-theme="dark"] h2,
+body[data-theme="dark"] h3,
+body[data-theme="dark"] h4{color:#F4F1EA;}
+
+body[data-theme="dark"] .about,
+body[data-theme="dark"] .experience,
+body[data-theme="dark"] .testimonials{background:#11161B;}
+
+body[data-theme="dark"] .stack{background:#171D23;}
+
+body[data-theme="dark"] .eyebrow{color:var(--aqua);}
+
+body[data-theme="dark"] .about-text p{color:#C9C5BD;}
+body[data-theme="dark"] .quote-mark{opacity:0.28;}
+
+body[data-theme="dark"] .stat-pill{background:#171D23;border-color:#293138;box-shadow:none;}
+body[data-theme="dark"] .stat-pill .num{color:#F4F1EA;}
+body[data-theme="dark"] .stat-pill .lbl{color:#9FB0B8;}
+
+body[data-theme="dark"] .timeline::before{background:#293138;}
+body[data-theme="dark"] .tl-left .place{color:#8A97A0;}
+body[data-theme="dark"] .tl-right{background:#171D23;border-color:#293138;box-shadow:none;}
+body[data-theme="dark"] .tl-right h4{color:var(--aqua);}
+body[data-theme="dark"] .tl-right li{color:#C9C5BD;}
+
+body[data-theme="dark"] .stack-cat-head span{color:#9FB0B8;}
+body[data-theme="dark"] .stack-cat-head .rule-line{background:#293138;}
+body[data-theme="dark"] .tool-chip{background:#171D23;color:#F4F1EA;border-color:#293138;box-shadow:none;}
+body[data-theme="dark"] .tool-chip i{color:var(--aqua);}
+body[data-theme="dark"] .learning-badge{color:var(--deep-teal);}
+
+body[data-theme="dark"] .slide p{color:#D7D3CB;}
+body[data-theme="dark"] .carousel-note{color:#7C8891;}
+body[data-theme="dark"] .slide.s1{background:linear-gradient(135deg,#F3A26118,#7BC8D418);}
+body[data-theme="dark"] .slide.s2{background:linear-gradient(135deg,#1A4B5F30,#F3A26118);}
+body[data-theme="dark"] .slide.s3{background:linear-gradient(135deg,#7BC8D418,#0A2E3F30);}
+
+body[data-theme="dark"] .section-head .rule{background:var(--gold);}
+
+body[data-theme="dark"] nav:not(.scrolled){background:transparent;}
+body[data-theme="dark"] nav.scrolled{background:rgba(6,12,16,0.92);}
 </style>
 </head>
-<body>
+<body id="pageBody">
 
 <div id="scroll-progress"></div>
 
@@ -413,6 +472,7 @@ footer{background:var(--deep-teal);border-top:1px solid rgba(243,162,97,0.25);pa
       <li><a href="#stack">Tools</a></li>
       <li><a href="#contact">Contact</a></li>
     </ul>
+    <button class="theme-toggle" id="themeToggle" aria-label="Toggle dark mode"><i class="fa-solid fa-moon"></i></button>
     <a href="#contact" class="nav-cta">Let's Talk</a>
     <button class="mobile-toggle" id="mobileToggle"><i class="fa-solid fa-bars"></i></button>
   </div>
@@ -706,6 +766,7 @@ footer{background:var(--deep-teal);border-top:1px solid rgba(243,162,97,0.25);pa
       <div class="info-row"><i class="fa-solid fa-envelope"></i><div><div class="lbl">Email</div><div class="val">gabrielcortezmercado.business@gmail.com</div></div></div>
       <div class="info-row"><i class="fa-solid fa-phone"></i><div><div class="lbl">Phone</div><div class="val">+63 955-613-3488</div></div></div>
       <div class="info-row"><i class="fa-solid fa-location-dot"></i><div><div class="lbl">Location</div><div class="val">Teresa, Rizal, Philippines</div></div></div>
+      <div class="info-row"><i class="fa-brands fa-linkedin-in"></i><div><div class="lbl">LinkedIn</div><div class="val"><a href="https://www.linkedin.com/in/gabriel-mercado-a2595a32a/" target="_blank" rel="noopener" style="border-bottom:1px solid rgba(255,255,255,0.3);">/gabriel-mercado</a></div></div></div>
       <svg class="deco-circles" viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg">
         <circle cx="100" cy="70" r="60" fill="none" stroke="#F3A261" stroke-width="1.5"/>
         <circle cx="130" cy="120" r="40" fill="none" stroke="#7BC8D4" stroke-width="1.5"/>
@@ -719,7 +780,7 @@ footer{background:var(--deep-teal);border-top:1px solid rgba(243,162,97,0.25);pa
     <div class="footer-logo">Gabriel<span>.</span> Mercado</div>
     <div class="social-row">
       <a href="mailto:gabrielcortezmercado.business@gmail.com"><i class="fa-solid fa-envelope"></i></a>
-      <a href="#"><i class="fa-brands fa-linkedin-in"></i></a>
+      <a href="https://www.linkedin.com/in/gabriel-mercado-a2595a32a/" target="_blank" rel="noopener"><i class="fa-brands fa-linkedin-in"></i></a>
       <a href="#top"><i class="fa-solid fa-arrow-up"></i></a>
     </div>
     <div class="signature">Built with Code &amp; Care.</div>
@@ -735,6 +796,19 @@ window.addEventListener('scroll', () => {
 
   const nav = document.getElementById('mainNav');
   if (h.scrollTop > 40) nav.classList.add('scrolled'); else nav.classList.remove('scrolled');
+});
+
+// Dark mode toggle (in-memory only, no persistence)
+const themeBtn = document.getElementById('themeToggle');
+const pageBody = document.getElementById('pageBody');
+themeBtn.addEventListener('click', () => {
+  const isDark = pageBody.getAttribute('data-theme') === 'dark';
+  pageBody.setAttribute('data-theme', isDark ? 'light' : 'dark');
+  themeBtn.classList.add('spin');
+  setTimeout(() => themeBtn.classList.remove('spin'), 400);
+  themeBtn.innerHTML = isDark
+    ? '<i class="fa-solid fa-moon"></i>'
+    : '<i class="fa-solid fa-sun"></i>';
 });
 
 // Mobile nav toggle
